@@ -1,0 +1,1302 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="방구석 전자공방 유튜브 에피소드별 무료 3D 아두이노·전자회로 시뮬레이터 바로가기, 검증 부품 리스트, AI 코드·원리 프롬프트 모음.">
+  <title>에피소드별 3D 체험 · 부품 모음 | 방구석 전자공방</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      /* Tactile analog workshop palette — light & dark tokens with fallback */
+      --bg-light: #f4f1ea;
+      --bg-dark: #141918;
+      --surface-light: #fbf9f4;
+      --surface-dark: #1c2422;
+      --surface-alt-light: #ece7dc;
+      --surface-alt-dark: #232d2a;
+      --ink-light: #1a211f;
+      --ink-dark: #ecf0ed;
+      --muted-light: #515e59;
+      --muted-dark: #a6b5ae;
+      --border-light: #cfc8b8;
+      --border-dark: #32403c;
+      --accent-light: #0f6e52;
+      --accent-dark: #3cc89d;
+      --accent-ink-light: #ffffff;
+      --accent-ink-dark: #072219;
+      --copper-light: #a64b17;
+      --copper-dark: #f09c5a;
+      --copper-bg-light: #faece2;
+      --copper-bg-dark: #2f231a;
+      --warn-bg-light: #f8f1dc;
+      --warn-bg-dark: #2b2619;
+      --warn-border-light: #d7be79;
+      --warn-border-dark: #6b582c;
+      --focus-light: #c2410c;
+      --focus-dark: #fbbf24;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-alt: var(--surface-alt-light);
+      --ink: var(--ink-light);
+      --muted: var(--muted-light);
+      --border: var(--border-light);
+      --accent: var(--accent-light);
+      --accent-ink: var(--accent-ink-light);
+      --copper: var(--copper-light);
+      --copper-bg: var(--copper-bg-light);
+      --warn-bg: var(--warn-bg-light);
+      --warn-border: var(--warn-border-light);
+      --focus: var(--focus-light);
+
+      --font-sans: "Pretendard Variable", "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, "Cascadia Mono", "Consolas", monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-alt: var(--surface-alt-dark);
+        --ink: var(--ink-dark);
+        --muted: var(--muted-dark);
+        --border: var(--border-dark);
+        --accent: var(--accent-dark);
+        --accent-ink: var(--accent-ink-dark);
+        --copper: var(--copper-dark);
+        --copper-bg: var(--copper-bg-dark);
+        --warn-bg: var(--warn-bg-dark);
+        --warn-border: var(--warn-border-dark);
+        --focus: var(--focus-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-alt: light-dark(var(--surface-alt-light), var(--surface-alt-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --accent-ink: light-dark(var(--accent-ink-light), var(--accent-ink-dark));
+        --copper: light-dark(var(--copper-light), var(--copper-dark));
+        --copper-bg: light-dark(var(--copper-bg-light), var(--copper-bg-dark));
+        --warn-bg: light-dark(var(--warn-bg-light), var(--warn-bg-dark));
+        --warn-border: light-dark(var(--warn-border-light), var(--warn-border-dark));
+        --focus: light-dark(var(--focus-light), var(--focus-dark));
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scrollbar-gutter: stable;
+      accent-color: var(--accent);
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    body {
+      margin: 0;
+      min-block-size: 100dvh;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--border) 32%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--border) 32%, transparent) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      inline-size: 1px !important;
+      block-size: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link:focus-visible {
+      position: fixed;
+      inset-block-start: 0.75rem;
+      inset-inline-start: 0.75rem;
+      z-index: 100;
+      padding: 0.65rem 1rem;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+
+    :where(a:any-link, button, input, summary):focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .shell {
+      inline-size: min(100%, 70rem);
+      margin-inline: auto;
+      padding-inline: clamp(0.9rem, 2.5vw, 1.75rem);
+    }
+
+    /* Header / Hero */
+    .site-header {
+      padding-block: clamp(1.25rem, 3vw, 2.25rem) 1.25rem;
+      border-block-end: 2px solid var(--border);
+      background: var(--surface);
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-block-end: 0.9rem;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+    }
+
+    .brand-mark .led-dot {
+      inline-size: 10px;
+      block-size: 10px;
+      border-radius: 2px;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent);
+    }
+
+    .channel-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .channel-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 36px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-decoration: none;
+    }
+
+    .channel-nav a:hover {
+      border-color: var(--accent);
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.45rem, 1.1rem + 1.5vw, 2.15rem);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    .hero-sub {
+      margin: 0 0 1.2rem;
+      max-inline-size: 62ch;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 0.85rem;
+    }
+
+    .hero-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-alt);
+    }
+
+    .hero-card.sim-card {
+      border-inline-start: 4px solid var(--accent);
+    }
+
+    .hero-card.kit-card {
+      border-inline-start: 4px solid var(--copper);
+    }
+
+    .hero-card h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.3;
+    }
+
+    .hero-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .hero-card .cta-row {
+      margin-block-start: auto;
+      padding-block-start: 0.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* Buttons & Links */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-block-size: 40px;
+      min-inline-size: 40px;
+      padding: 0.5rem 0.95rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.2;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-copper {
+      background: var(--copper-bg);
+      color: var(--copper);
+      border-color: color-mix(in srgb, var(--copper) 45%, var(--border));
+    }
+
+    .btn-copper:hover {
+      border-color: var(--copper);
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+    }
+
+    /* FTC Disclosure Banner */
+    .ftc-notice {
+      margin-block: 1rem 0;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.84rem;
+      color: var(--ink);
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 6px;
+    }
+
+    /* Main Content & Toolbar */
+    main {
+      padding-block: 1.4rem 3rem;
+    }
+
+    .controls-bar {
+      display: grid;
+      gap: 0.75rem;
+      padding: 0.95rem;
+      margin-block-end: 1.15rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: 0.65rem;
+    }
+
+    .search-field {
+      flex: 1 1 240px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      min-inline-size: 0;
+    }
+
+    .search-field label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .search-field input {
+      inline-size: 100%;
+      min-block-size: 42px;
+      padding: 0.5rem 0.8rem;
+      font: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .filter-btn {
+      min-block-size: 36px;
+      padding: 0.35rem 0.75rem;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .result-meta {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Quick Jump Strip */
+    .quick-jump {
+      margin-block-end: 1.25rem;
+    }
+
+    .quick-jump-label {
+      margin: 0 0 0.45rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .jump-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .jump-list a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 42px;
+      min-block-size: 32px;
+      padding: 0.2rem 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      text-decoration: none;
+    }
+
+    .jump-list a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Episode Grid */
+    .episodes-heading {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .episode-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+      gap: 1rem;
+    }
+
+    .ep-card {
+      container: epcard / inline-size;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      padding: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      scroll-margin-block-start: 1rem;
+    }
+
+    .ep-card:target {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent);
+    }
+
+    .ep-card[hidden] {
+      display: none;
+    }
+
+    .ep-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .ep-code {
+      display: inline-block;
+      padding: 0.16rem 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 13%, var(--surface));
+      border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--border));
+      border-radius: 4px;
+    }
+
+    .ep-status {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .ep-status.live {
+      color: var(--accent);
+    }
+
+    .ep-title {
+      margin: 0;
+      font-size: 1.06rem;
+      line-height: 1.32;
+      letter-spacing: -0.01em;
+    }
+
+    .ep-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .ep-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .ep-actions .btn-primary {
+      flex: 1 1 180px;
+    }
+
+    /* Parts Block */
+    .parts-box {
+      padding: 0.7rem 0.75rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .parts-title {
+      margin: 0;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .parts-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .part-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      min-block-size: 36px;
+      padding: 0.35rem 0.6rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--copper);
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--copper) 30%, var(--border));
+      border-radius: 5px;
+      text-decoration: none;
+    }
+
+    .part-link:hover {
+      border-color: var(--copper);
+    }
+
+    .part-price {
+      flex: none;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .parts-note {
+      margin: 0;
+      font-size: 0.79rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .parts-note strong {
+      color: var(--copper);
+    }
+
+    /* AI Prompt Disclosure & Copy Button */
+    details.prompt-box {
+      margin-block-start: auto;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+    }
+
+    details.prompt-box summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-block-size: 38px;
+      padding: 0.45rem 0.7rem;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      list-style: none;
+    }
+
+    details.prompt-box summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.prompt-box summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--muted);
+    }
+
+    details.prompt-box[open] summary::after {
+      content: "−";
+    }
+
+    .prompt-body {
+      padding: 0.65rem 0.7rem 0.75rem;
+      border-block-start: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .prompt-text {
+      margin: 0;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--ink);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .copy-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-inline-size: 40px;
+      min-block-size: 34px;
+      padding: 0.3rem 0.7rem;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .copy-btn[data-copied] {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .copy-btn[data-failed] {
+      border-color: var(--copper);
+      color: var(--copper);
+    }
+
+    .copy-tip {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      opacity: 0;
+      transition: opacity 0.16s ease;
+    }
+
+    .copy-btn[data-copied] + .copy-tip,
+    .copy-btn[data-failed] + .copy-tip {
+      opacity: 1;
+    }
+
+    .copy-btn[data-failed] + .copy-tip {
+      color: var(--copper);
+    }
+
+    .empty-state {
+      padding: 2rem 1rem;
+      text-align: center;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-block-start: 1px solid var(--border);
+      background: var(--surface);
+      padding-block: 1.5rem 2.25rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .site-footer p {
+      margin: 0 0 0.45rem;
+    }
+
+    .site-footer a {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    @media (pointer: coarse) {
+      .btn, .filter-btn, .copy-btn, .part-link, .channel-nav a {
+        min-block-size: 44px;
+      }
+      .jump-list a {
+        min-inline-size: 44px;
+        min-block-size: 38px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .copy-tip { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#episodes" class="skip-link visually-hidden">에피소드 목록으로 바로가기</a>
+
+  <header class="site-header">
+    <div class="shell">
+      <div class="brand-row">
+        <div class="brand-mark">
+          <span class="led-dot" aria-hidden="true"></span>
+          <span>BENCHLAB · 방구석 전자공방</span>
+        </div>
+        <nav class="channel-nav" aria-label="채널 바로가기">
+          <a href="https://yoonbigbear.github.io/benchlab/">3D 작업대 메인</a>
+          <a href="https://www.youtube.com/@%EB%B0%A9%EA%B5%AC%EC%84%9D%EC%A0%84%EC%9E%90%EA%B3%B5%EB%B0%A9" target="_blank" rel="noopener noreferrer">유튜브 채널</a>
+        </nav>
+      </div>
+
+      <h1>에피소드별 무료 3D 조립 · 부품 링크 모음</h1>
+      <p class="hero-sub">
+        설치·로그인 없이 브라우저에서 영상 속 아두이노·전자회로를 직접 조립해보고, 각 편에 사용한 실물 부품과 AI 코드 프롬프트를 한 번에 확인하세요.
+      </p>
+
+      <div class="hero-grid">
+        <article class="hero-card sim-card">
+          <h2>무료 3D 아두이노·회로 시뮬레이터</h2>
+          <p>PC·모바일 크롬에서 빈 브레드보드에 부품 배치 → 1:1 배선 → 오배선 실험 → 코드 업로드까지 부품값 0원으로 체험합니다.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://yoonbigbear.github.io/benchlab/">3D 시뮬레이터 바로 열기</a>
+          </div>
+        </article>
+
+        <article class="hero-card kit-card">
+          <h2>시리즈 공통 58종 입문 스타터 키트</h2>
+          <p>메카솔루션 아두이노 우노 R3 58종 키트(35,270원 · 로켓배송). Ep.1~4, Ep.8~14, Ep.16은 이 키트 하나로 모두 제작 가능하며, 미포함 특수 부품은 각 카드에 솔직하게 표기했습니다.</p>
+          <div class="cta-row">
+            <a class="btn btn-copper" href="https://link.coupang.com/a/jUoSsFBmXA" target="_blank" rel="noopener noreferrer">58종 스타터 키트 쿠팡 보기</a>
+          </div>
+        </article>
+      </div>
+
+      <p class="ftc-notice">
+        ※ 이 페이지의 모든 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 쿠팡 판매처 사정에 따라 변동될 수 있습니다.
+      </p>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="controls-bar" aria-label="에피소드 검색 및 필터">
+      <div class="search-row">
+        <div class="search-field">
+          <label for="ep-search">에피소드 번호 · 부품 · 주제 검색</label>
+          <input id="ep-search" type="search" placeholder="예: 7, OLED, 서보, 릴레이, NE555, MOSFET..." autocomplete="off">
+        </div>
+        <button type="button" id="sort-toggle" class="filter-btn" aria-pressed="false">최신편 먼저 보기</button>
+      </div>
+
+      <div class="filter-row">
+        <div class="filter-group" role="group" aria-label="카테고리 필터">
+          <button type="button" class="filter-btn" data-cat="all" aria-pressed="true">전체 (21)</button>
+          <button type="button" class="filter-btn" data-cat="basic" aria-pressed="false">기초 입문 (Ep.1–11)</button>
+          <button type="button" class="filter-btn" data-cat="sensor" aria-pressed="false">센서·제어 (Ep.12–17)</button>
+          <button type="button" class="filter-btn" data-cat="logic" aria-pressed="false">모터·논리회로 (Ep.18–21)</button>
+        </div>
+        <p id="result-count" class="result-meta" role="status">총 21개 에피소드 표시 중</p>
+      </div>
+    </section>
+
+    <nav class="quick-jump" aria-label="에피소드 번호 빠른 이동">
+      <p class="quick-jump-label">번호 바로 이동</p>
+      <ul class="jump-list" role="list" id="jump-list"></ul>
+    </nav>
+
+    <h2 id="episodes" class="episodes-heading" tabindex="-1">전체 에피소드 (Ep.1 ~ Ep.21)</h2>
+    <ul id="episode-list" class="episode-list" role="list"></ul>
+    <p id="empty-state" class="empty-state" hidden>검색어와 일치하는 에피소드가 없습니다. 번호나 부품명을 짧게 입력해 보세요.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <p><strong>방구석 전자공방</strong> · 평일 19:00 가이드 / 19:30 쇼츠 · 주말·공휴일 11:30 가이드 / 12:00 쇼츠 (KST)</p>
+      <p>※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 3D 시뮬레이터(<a href="https://yoonbigbear.github.io/benchlab/">yoonbigbear.github.io/benchlab/</a>)는 100% 무료입니다.</p>
+    </div>
+  </footer>
+
+  <script>
+    const KIT = {
+      label: "우노 R3 58종 입문 스타터 키트",
+      price: "35,270원 · 로켓",
+      url: "https://link.coupang.com/a/jUoSsFBmXA"
+    };
+
+    const PARTS = {
+      oled: {
+        label: '0.96" I2C OLED (납땜 완료 · 핀순서 확인)',
+        price: "4,500원",
+        url: "https://link.coupang.com/a/jUp8HXm3q0"
+      },
+      bme280: {
+        label: "GY-BME280 5V 온습도·기압 센서 (I2C)",
+        price: "7,390원",
+        url: "https://link.coupang.com/a/jUo7n34w5k"
+      },
+      fnd: {
+        label: "7세그먼트 FND 1자리 공통음극 3개",
+        price: "8,100원 · 로켓",
+        url: "https://link.coupang.com/a/jU3MexU78m"
+      },
+      soil: {
+        label: "정전식 토양 수분 센서 V1.2 (비부식형)",
+        price: "7,150원 · 로켓",
+        url: "https://link.coupang.com/a/jU3Ipn9Nwi"
+      },
+      relay: {
+        label: "5V 1채널 릴레이 모듈 (OPTO 격리)",
+        price: "7,000원 · 로켓",
+        url: "https://link.coupang.com/a/jVbe1l4dLU"
+      },
+      fan: {
+        label: "5V 2핀 DC 냉각 팬 (8010)",
+        price: "8,640원 · 로켓",
+        url: "https://link.coupang.com/a/jVbtF1KJl6"
+      }
+    };
+
+    const EPISODES = [
+      {
+        ep: 1, cat: "basic", live: true,
+        title: "아두이노 완전 초보 첫 세팅 · 첫 LED 점등",
+        desc: "220Ω 저항과 LED 1개로 브레드보드 배선 원리와 디지털 출력(D13)을 처음부터 익힙니다.",
+        simUrl: "https://yoonbigbear.github.io/benchlab/?ep=ep1-led",
+        ytUrl: "https://youtube.com/shorts/H_FaI97HrBk",
+        ytLabel: "Ep.1 쇼츠 보기",
+        parts: [KIT],
+        note: "58종 입문 스타터 키트에 모든 부품이 포함되어 있습니다.",
+        prompt: "아두이노 우노 D13 핀에 220Ω 저항과 LED를 연결했어. 1초 간격으로 LED가 깜빡이는 기본 Blink 스케치 코드를 작성하고 각 줄을 초보자 눈높이로 설명해줘."
+      },
+      {
+        ep: 2, cat: "basic", live: true,
+        title: "불 끄면 혼자 켜지는 CdS 자동 무드등",
+        desc: "CdS 조도센서와 10kΩ 분압 회로로 방이 어두워지면 자동으로 켜지는 무드등을 만듭니다.",
+        simUrl: "https://yoonbigbear.github.io/benchlab/?ep=ep2-moodlamp",
+        ytUrl: "https://youtube.com/shorts/yLCddINu6WM",
+        ytLabel: "Ep.2 쇼츠 보기",
+        parts: [KIT],
+        note: "58종 입문 스타터 키트에 모든 부품이 포함되어 있습니다.",
+        prompt: "아두이노 우노 A0에 CdS 조도센서+10kΩ 분압 회로를, D9에 220Ω 저항과 LED를 연결했어. 어두워지면 LED가 자동으로 켜지고 밝아지면 꺼지는 코드를 짜줘."
+      },
+      {
+        ep: 3, cat: "basic", live: true,
+        title: "손 가까워지면 삐삐! 초음파 거리 경보기",
+        desc: "HC-SR04 초음파 센서로 거리를 측정해 장애물이 가까워지면 LED와 피에조 부저로 알립니다.",
+        simUrl: "https://yoonbigbear.github.io/benchlab/?ep=ep3-ultrasonic",
+        ytUrl: "https://youtube.com/shorts/SmoRiHV6iYA",
+        ytLabel: "Ep.3 쇼츠 보기",
+        parts: [KIT],
+        note: "58종 입문 스타터 키트에 모든 부품이 포함되어 있습니다.",
+        prompt: "아두이노 우노에 HC-SR04(Trig=D9, Echo=D10), 피에조 부저(D8), LED(D7)를 연결했어. 거리가 20cm 이하로 가까워지면 LED와 부저 경보가 울리는 전체 코드를 짜줘."
+      },
+      {
+        ep: 4, cat: "basic", live: true,
+        title: "다가가면 자동 열림! 서보모터 차단기 게이트",
+        desc: "초음파 센서와 SG90 마이크로 서보모터를 조합해 자동으로 열리고 닫히는 주차장 차단기를 만듭니다.",
+        simUrl: "https://yoonbigbear.github.io/benchlab/?ep=ep4-servo-gate",
+        ytUrl: "https://youtube.com/shorts/2szvgIG6-gM",
+        ytLabel: "Ep.4 쇼츠 보기",
+        parts: [KIT],
+        note: "58종 입문 스타터 키트에 모든 부품이 포함되어 있습니다.",
+        prompt: "아두이노 우노에 HC-SR04(Trig=D9, Echo=D10)와 SG90 서보모터(D6)를 연결했어. 물체가 20cm 안으로 다가오면 차단기를 90도로 열고, 멀어지면 0도로 닫는 코드를 짜줘."
+      },
+      {
+        ep: 5, cat: "basic", live: true,
+        title: "박수 한 번 짝! 소리 스위치 LED",
+        desc: "KY-037 소리 센서 디지털 출력(D10)으로 박수 소리에 LED를 토글하는 원리를 다룹니다.",
+        simUrl: "https://yoonbigbear.github.io/benchlab/",
+        simLabel: "3D 자유 작업대 열기",
+        ytUrl: "https://youtube.com/shorts/jtwtq7Rqmnc",
+        ytLabel: "Ep.5 쇼츠 보기",
+        parts: [KIT],
+        note: "별도 구매 안내: KY-037 소리 센서는 58종 스타터 키트에 미포함되어 별도 구매가 필요합니다.",
+        prompt: "아두이노 우노 D10에 KY-037 소리 센서 DO 핀을, D7에 LED를 연결했어. 박수 소리가 감지될 때마다 디바운스(250ms)를 거쳐 LED를 켜고 끄는 토글 코드를 짜줘."
+      },
+      {
+        ep: 6, cat: "basic", live: true,
+        title: "더워지면 혼자 도는 자동 미니 선풍기 (기초편)",
+        desc: "온도 센서와 트랜지스터/릴레이 구동으로 일정 온도 이상에서 5V DC 팬을 자동 회전시킵니다.",
+        simUrl: "https://yoonbigbear.github.io/benchlab/?ep=ep17-relay-fan",
+        simLabel: "Ep.17 릴레이 선풍기 3D 체험",
+        ytUrl: "https://youtube.com/shorts/j7_a0sbAQVc",
+        ytLabel: "Ep.6 쇼츠 보기",
+        parts: [PARTS.fan, KIT],
+        note: "3D 시뮬레이터에서는 안전하게 배선할 수 있는 5V 릴레이 버전(Ep.17)으로 바로 체험할 수 있습니다.",
+        prompt: "아두이노 우노 D10에 DHT11 온도 센서, D6에 트랜지스터(또는 릴레이) 팬 구동 회로를 연결했어. 온도가 28도 이상이면 팬을 켜고 26도 이하로 내려가면 끄는 코드를 짜줘."
+      },
+      {
+        ep: 7, cat: "basic", live: true,
+        title: "4선 I2C 실시간 온습도 모니터 (OLED + BME280)",
+        desc: "A4(SDA)·A5(SCL) 4선 공유 버스로 0.96인치 OLED에 BME280 실시간 온습도를 출력합니다. 3.3V 전용 보드 5V 직결 주의!",
+        simUrl: "https://yoonbigbear.github.io/benchlab/?ep=ep7-monitor",
+        ytUrl: "https://youtu.be/mPcGUqU950I",
+        ytLabel: "Ep.7 1분 가이드 보기",
+        parts: [KIT, PARTS.oled, PARTS.bme280],
+        note: "별도 구매 안내: 0.96\" OLED와 BME280은 키트 미포함입니다. OLED 납땜O 제품은 핀 순서(SDA-SCL-VCC-GND)가 시뮬레이터와 반대이니 기판 글자를 꼭 확인하세요!",
+        prompt: "아두이노 우노(Uno)에 I2C 0.96인치 OLED(SSD1306, 주소 0x3C)와 BME280 온습도 센서(주소 0x76)를 A4(SDA), A5(SCL)로 연결해 실시간 온도와 습도를 화면에 크게 출력하는 전체 아두이노 스케치(.ino) 코드를 작성해줘. 필요한 라이브러리 이름도 맨 위에 적어줘."
+      },
+      {
+        ep: 8, cat: "basic", live: false,
+        title: "보행자 LED 신호등 (3색 LED + INPUT_PULLUP)",
+        desc: "외부 풀업 저항 없이 INPUT_PULLUP으로 택트 버튼을 읽어 초록→노랑→빨강 보행자 신호등을 제어합니다.",
+        simUrl: "https://yoonbigbear.github.io/benchlab/?ep=ep8-crosswalk",
+        parts: [KIT],
+        note: "58종 입문 스타터 키트에 모든 부품이 포함되어 있습니다.",
+        prompt: "아두이노 우노에 빨강 LED(D5), 노랑 LED(D6), 초록 LED(D7)와 4핀 택트 버튼(D8, INPUT_PULLUP)을 연결했어. setup() 끝에 delay(50)을 두고, 평소엔 초록불만 켜져 있다가 버튼을 누르면 디바운스(50ms) 후 초록 끄고 노랑 1.6초 → 빨강 2.4초 → 다시 초록으로 돌아오고, 버튼 뗄 때까지 중복 실행되지 않는 전체 코드를 짜줘."
+      },
+      {
+        ep: 9, cat: "basic", live: false,
+        title: "가변저항 무드등 다이얼 (A0 + D9 PWM)",
+        desc: "10kΩ 가변저항 다이얼 전압을 A0로 읽고 D9(~PWM)로 황색 LED 밝기를 부드럽게 조절합니다.",
+        simUrl: "https://yoonbigbear.github.io/benchlab/?ep=ep9-dimmer",
+        parts: [KIT],
+        note: "58종 입문 스타터 키트에 모든 부품이 포함되어 있습니다.",
+        prompt: "아두이노 우노에 10kΩ 가변저항 가운데 핀(A0)과 황색 LED(D9 PWM 핀)를 연결했어. analogRead(A0)로 읽은 0~1023 값을 map(raw, 0, 1023, 0, 255)으로 바꿔 analogWrite(9, pwm)로 부드럽게 밝기를 조절하고, raw가 35 미만이면 완전히 꺼지도록 전체 코드를 짜줘."
+      },
+      {
+        ep: 10, cat: "basic", live: false,
+        title: "3버튼 도레미 미니 피아노 (피에조 부저)",
+        desc: "4핀 택트 버튼 3개와 피에조 부저로 도(262Hz)·레(294Hz)·미(330Hz)를 직접 연주합니다.",
+        simUrl: "https://yoonbigbear.github.io/benchlab/?ep=ep10-piano",
+        parts: [KIT],
+        note: "58종 입문 스타터 키트에 모든 부품이 포함되어 있습니다.",
+        prompt: "아두이노 우노에 패시브 피에조 부저(D8)와 3개 택트 버튼(도=D4, 레=D3, 미=D2, INPUT_PULLUP)을 연결했어. setup() 끝에 delay(50)을 두고, 도 버튼을 누르면 tone(8, 262), 레는 tone(8, 294), 미는 tone(8, 330), 아무것도 안 누르면 noTone(8)이 동작하는 전체 코드를 짜줘."
+      },
+      {
+        ep: 11, cat: "basic", live: false,
+        title: "RGB 7색 컬러 무드등 (공통음극 + 저항 3개)",
+        desc: "D11·D10·D9 PWM 조합으로 7색을 구현하며, 공통 K 핀에 저항 1개만 달 때 색이 깨지는 원리를 실험합니다.",
+        simUrl: "https://yoonbigbear.github.io/benchlab/?ep=ep11-rgb",
+        parts: [KIT],
+        note: "58종 입문 스타터 키트에 모든 부품이 포함되어 있습니다.",
+        prompt: "아두이노 우노에 공통음극 4핀 RGB LED를 D11(R), D10(G), D9(B) PWM 핀에 각 220Ω 저항으로 연결했어. setup() 끝에 delay(50)을 두고, 빨강→초록→파랑→노랑(255,180,0)→시안→마젠타→화이트 7가지 색이 0.8초마다 순환하는 전체 코드를 짜줘."
+      },
+      {
+        ep: 12, cat: "sensor", live: false,
+        title: "다이얼 로봇팔 (SG90 서보모터 0°~180°)",
+        desc: "10kΩ 가변저항으로 SG90 서보 팔 각도를 실시간 조종하고, 3.3V 연결 시 토크 부족 현상을 확인합니다.",
+        simUrl: "https://yoonbigbear.github.io/benchlab/?ep=ep12-servo-arm",
+        parts: [KIT],
+        note: "58종 입문 스타터 키트에 모든 부품이 포함되어 있습니다.",
+        prompt: "아두이노 우노에 SG90 서보모터(D9)와 10kΩ 가변저항(A0)을 연결했어. Servo.h 라이브러리를 쓰고, setup()에서 arm.attach(9)와 delay(50)을 실행한 뒤, loop()에서 analogRead(A0) 값을 map(raw, 0, 1023, 0, 180)으로 변환해 arm.write(angle)로 0~180도 제어하는 전체 코드를 짜줘."
+      },
+      {
+        ep: 13, cat: "sensor", live: false,
+        title: "광센서 사이렌 경보기 (CdS + 10kΩ 분압)",
+        desc: "빛이 가려지면 빨간 LED와 980Hz 사이렌이 울리며, 10kΩ 분압 저항을 빼면 왜 동작하지 않는지 실험합니다.",
+        simUrl: "https://yoonbigbear.github.io/benchlab/?ep=ep13-ldr-alarm",
+        parts: [KIT],
+        note: "58종 입문 스타터 키트에 모든 부품이 포함되어 있습니다.",
+        prompt: "아두이노 우노에 CdS 조도 센서와 10kΩ 분압 회로를 A0에, 빨간 LED를 D9에, 피에조 부저를 D8에 연결했어. setup() 끝에 delay(50)을 두고, analogRead(A0) 값이 700 미만으로 어두워지면 D9 LED를 켜고 tone(8, 980) 사이렌을 울리며, 밝으면 끄는 전체 코드를 짜줘."
+      },
+      {
+        ep: 14, cat: "sensor", live: false,
+        title: "7세그먼트 0~9 디지털 카운터",
+        desc: "공통음극 7세그먼트 표시기(A~G)와 택트 버튼으로 누를 때마다 숫자가 0~9로 올라가는 카운터를 만듭니다.",
+        simUrl: "https://yoonbigbear.github.io/benchlab/?ep=ep14-7seg",
+        parts: [KIT, PARTS.fnd],
+        note: "58종 키트에 1자리 FND가 포함되어 있습니다. 단품 베어 FND 실물 배선 시 A~G 각 핀 앞에 220Ω 저항 7개를 직렬 연결하세요.",
+        prompt: "아두이노 우노에 공통음극 7세그먼트 A~G 핀을 순서대로 D8, D7, D6, D5, D4, D3, D2에 연결하고 택트 버튼을 D9(INPUT_PULLUP, 반대쪽 GND)에 연결했어. setup() 끝에 delay(50)을 두고, 0~9 숫자 비트마스크 배열을 만들어 버튼을 누를 때마다(디바운스 포함) 숫자가 0에서 9까지 순환하며 올라가는 전체 코드를 짜줘."
+      },
+      {
+        ep: 15, cat: "sensor", live: false,
+        title: "화분 토양 수분 알람 (정전식 V1.2)",
+        desc: "전극 부식이 없는 정전식 V1.2 센서로 흙이 마르면 초록불이 빨간불과 880Hz 물 주기 알림으로 바뀝니다.",
+        simUrl: "https://yoonbigbear.github.io/benchlab/?ep=ep15-soil-alarm",
+        parts: [PARTS.soil, KIT],
+        note: "별도 구매 안내: 정전식 토양 수분 센서 V1.2는 58종 스타터 키트에 미포함되어 별도 구매가 필요합니다.",
+        prompt: "아두이노 우노에 정전식 토양 수분 센서 V1.2(5V 전원) AOUT을 A0에, 초록 LED를 D7, 빨간 LED를 D9, 피에조 부저를 D8에 연결했어. setup() 끝에 delay(50)을 두고, analogRead(A0) 값이 500 이상으로 흙이 마르면 초록 LED를 끄고 빨간 LED와 tone(8, 880) 알림을 켜며, 촉촉하면 초록 LED만 켜는 전체 코드를 짜줘."
+      },
+      {
+        ep: 16, cat: "sensor", live: false,
+        title: "3단계 초음파 후방 주차 경보기 (HC-SR04)",
+        desc: "거리에 따라 안전(초록) → 주의(노랑·660Hz) → 정지(빨강·1320Hz)로 바뀌는 자동차 후방 주차 경보기입니다.",
+        simUrl: "https://yoonbigbear.github.io/benchlab/?ep=ep16-parking-sonar",
+        parts: [KIT],
+        note: "58종 입문 스타터 키트에 모든 부품이 포함되어 있습니다.",
+        prompt: "아두이노 우노에 HC-SR04 TRIG를 D11, ECHO를 D10에 연결하고 초록 LED(D7), 노랑 LED(D6), 빨강 LED(D5), 피에조 부저(D8)를 연결했어. setup() 끝에 delay(50)을 두고, pulseIn(10, HIGH, 30000)/58로 거리를 계산해 30cm 초과는 초록불, 16~30cm는 노란불+660Hz, 15cm 이하는 빨간불+1320Hz가 울리는 전체 코드를 짜줘."
+      },
+      {
+        ep: 17, cat: "sensor", live: false,
+        title: "릴레이 자동 미니 선풍기 (TMP36 + 5V 릴레이)",
+        desc: "TMP36 온도 센서와 5V 1채널 릴레이 접점(COM/NO)으로 우노 핀 과부하 없이 5V DC 팬을 자동 구동합니다.",
+        simUrl: "https://yoonbigbear.github.io/benchlab/?ep=ep17-relay-fan",
+        parts: [PARTS.relay, PARTS.fan, KIT],
+        note: "별도 구매 안내: 5V 1채널 릴레이 모듈·5V DC 팬(및 TMP36 센서, 키트의 DHT11 대체 가능)은 별도 구매가 필요합니다.",
+        prompt: "아두이노 우노에 TMP36 온도 센서 VOUT을 A0에 연결하고, 1채널 5V 릴레이 모듈(Active HIGH) IN 핀을 D8에 연결했어. setup() 끝에 delay(50)과 digitalWrite(8, LOW)를 두고, analogRead(A0) 값이 160 이상(약 28°C 이상)이면 D8을 HIGH로 올려 릴레이로 DC 모터 선풍기를 켜고, 그 아래면 끄는 전체 코드를 짜줘."
+      },
+      {
+        ep: 18, cat: "logic", live: false,
+        title: "L293D H-브리지 DC 모터 정·역회전 제어",
+        desc: "버튼 2개로 DC 모터 회전 방향을 반전하고, EN 핀을 비워 둘 때 드라이버가 동작하지 않는 이유를 확인합니다.",
+        simUrl: "https://yoonbigbear.github.io/benchlab/?ep=ep18-hbridge-motor",
+        parts: [KIT],
+        note: "별도 구매 안내: L293D H-브리지 드라이버 IC(또는 모듈)와 브러시드 5V DC 모터는 58종 키트에 미포함되어 별도 구매가 필요합니다.",
+        prompt: "아두이노 우노에 L293D 드라이버 EN을 D9, IN1을 D7, IN2를 D8에 연결하고, 정회전 버튼을 D4(INPUT_PULLUP), 역회전 버튼을 D3(INPUT_PULLUP)에 연결했어. setup() 끝에 delay(50)과 digitalWrite(9, HIGH)를 두고, D4만 눌리면 IN1 HIGH / IN2 LOW(정회전), D3만 눌리면 IN1 LOW / IN2 HIGH(역회전), 그 외에는 둘 다 LOW(브레이크 정지)로 동작하는 전체 코드를 짜줘."
+      },
+      {
+        ep: 19, cat: "logic", live: false,
+        title: "코드 0줄! NE555 하드웨어 깜빡이 회로",
+        desc: "아두이노 코딩 없이 NE555 타이머 IC·저항·100µF 커패시터만으로 스스로 깜빡이는 비안정 발진 회로를 조립합니다.",
+        simUrl: "https://yoonbigbear.github.io/benchlab/?ep=ep19-ne555-blinker",
+        parts: [KIT],
+        note: "별도 구매 안내: NE555 타이머 IC와 100µF 전해 커패시터는 58종 키트 미포함입니다. 우노는 5V 전원 공급용으로만 사용합니다.",
+        prompt: "NE555 타이머 IC 비안정(Astable) 발진 회로에서 R1=10kΩ, R2=10kΩ, C=100µF를 연결했을 때 커패시터 전압이 VCC의 1/3(1.67V)과 2/3(3.33V) 사이를 왕복하며 깜빡이는 주기를 계산해주고, 전해 커패시터를 반대로 꽂으면 왜 발진이 멈추는지 초보자 눈높이로 설명해줘."
+      },
+      {
+        ep: 20, cat: "logic", live: false,
+        title: "코드 0줄! 74HC00 양손 안전 인터록 (NAND→AND)",
+        desc: "74HC00 듀얼 NAND 게이트 2단(NAND+NOT)으로 안전 다이얼과 버튼을 동시에 켤 때만 작동하는 하드웨어 인터록을 만듭니다.",
+        simUrl: "https://yoonbigbear.github.io/benchlab/?ep=ep20-nand-safety",
+        parts: [KIT],
+        note: "별도 구매 안내: 74HC00(SN74HC00N) NAND 논리게이트 IC는 58종 키트 미포함입니다. 우노는 5V 전원 공급용으로만 사용합니다.",
+        prompt: "74HC00 듀얼 2입력 NAND 논리게이트 IC에서 첫 번째 게이트 출력(1Y)을 두 번째 게이트의 두 입력(2A, 2B)에 묶어 NOT 반전기로 연결하면 왜 AND 안전 인터록이 되는지 진리표(00, 01, 10, 11)로 정리해주고, 1Y에 LED를 직결하면 왜 반전 사고가 나는지 초보자 눈높이로 설명해줘."
+      },
+      {
+        ep: 21, cat: "logic", live: false,
+        title: "IRLZ44N MOSFET PWM 모터 속도 제어 (1N4007 보호)",
+        desc: "릴레이 소리 없이 490Hz PWM으로 DC 모터 속도를 무단계 제어하고, 1N4007 역결선 500mA 퓨즈 차단 실험까지 다룹니다.",
+        simUrl: "https://yoonbigbear.github.io/benchlab/?ep=ep21-mosfet-motor",
+        parts: [KIT],
+        note: "별도 구매 안내: IRLZ44N 로직 N-MOSFET, 1N4007 다이오드, 5V 브러시드 DC 모터(130형)는 58종 키트 미포함입니다. (2핀 BLDC 팬은 490Hz PWM에 부적합)",
+        prompt: "아두이노 우노에서 A0 핀에 연결된 10kΩ 가변저항 값을 analogRead로 읽어 0~255 PWM 값으로 변환하고(40 미만은 0으로 완전 정지), D9 핀에 연결된 IRLZ44N 로직 N-MOSFET 게이트를 analogWrite로 구동해 DC 모터 속도를 제어하는 전체 코드를 작성해줘. 1N4007 플라이백 다이오드의 은색 띠(K)를 왜 5V 쪽에 역방향으로 달아야 하는지도 함께 설명해줘."
+      }
+    ];
+
+    const listEl = document.getElementById("episode-list");
+    const jumpEl = document.getElementById("jump-list");
+    const countEl = document.getElementById("result-count");
+    const emptyEl = document.getElementById("empty-state");
+    const searchEl = document.getElementById("ep-search");
+    const sortBtn = document.getElementById("sort-toggle");
+    const catBtns = Array.from(document.querySelectorAll(".filter-btn[data-cat]"));
+
+    let activeCat = "all";
+    let newestFirst = false;
+
+    function esc(str) {
+      return str.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function renderAll() {
+      const ordered = newestFirst ? [...EPISODES].reverse() : EPISODES;
+
+      jumpEl.innerHTML = ordered.map((item) => (
+        `<li><a href="#ep${item.ep}">Ep.${item.ep}</a></li>`
+      )).join("");
+
+      listEl.innerHTML = ordered.map((item) => {
+        const epNum = String(item.ep).padStart(2, "0");
+        const simText = item.simLabel || `Ep.${item.ep} 3D 조립 체험하기`;
+        const ytBtn = item.ytUrl
+          ? `<a class="btn btn-ghost" href="${esc(item.ytUrl)}" target="_blank" rel="noopener noreferrer">${esc(item.ytLabel)}</a>`
+          : "";
+        const statusHtml = item.live
+          ? `<span class="ep-status live">영상 공개 중</span>`
+          : `<span class="ep-status">3D 선행 체험 가능</span>`;
+
+        const partItems = item.parts.map((p) => (
+          `<li>
+            <a class="part-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">
+              <span>${esc(p.label)} <span class="visually-hidden">(Ep.${item.ep} 쿠팡 파트너스)</span></span>
+              <span class="part-price">${esc(p.price)}</span>
+            </a>
+          </li>`
+        )).join("");
+
+        return `
+          <li class="ep-card" id="ep${item.ep}" data-ep="${item.ep}" data-cat="${item.cat}" data-search="${esc((`ep${item.ep} ep.${item.ep} ${item.ep}편 ${item.title} ${item.desc} ${item.note} ` + item.parts.map(p => p.label).join(" ")).toLowerCase())}">
+            <div class="ep-top">
+              <span class="ep-code">EP ${epNum}</span>
+              ${statusHtml}
+            </div>
+            <h3 class="ep-title">${esc(item.title)}</h3>
+            <p class="ep-desc">${esc(item.desc)}</p>
+
+            <div class="ep-actions">
+              <a class="btn btn-primary" href="${esc(item.simUrl)}">${esc(simText)}</a>
+              ${ytBtn}
+            </div>
+
+            <div class="parts-box">
+              <p class="parts-title">사용 부품 · 쿠팡 파트너스 링크</p>
+              <ul class="parts-links" role="list">${partItems}</ul>
+              <p class="parts-note">${esc(item.note)}</p>
+            </div>
+
+            <details class="prompt-box">
+              <summary>Ep.${item.ep} AI 코드·원리 프롬프트 펼치기</summary>
+              <div class="prompt-body">
+                <p id="prompt-ep${item.ep}" class="prompt-text">${esc(item.prompt)}</p>
+                <div class="copy-wrap">
+                  <button type="button" class="copy-btn" command="--copy" commandfor="prompt-ep${item.ep}">Ep.${item.ep} 프롬프트 복사</button>
+                  <span class="copy-tip" role="status"></span>
+                </div>
+              </div>
+            </details>
+          </li>
+        `;
+      }).join("");
+
+      applyFilter();
+    }
+
+    function applyFilter() {
+      const q = searchEl.value.trim().toLowerCase();
+      const cards = listEl.querySelectorAll(".ep-card");
+      let shown = 0;
+
+      for (const card of cards) {
+        const matchCat = activeCat === "all" || card.dataset.cat === activeCat;
+        const matchText = !q || card.dataset.search.includes(q);
+        const visible = matchCat && matchText;
+        card.hidden = !visible;
+        if (visible) shown++;
+      }
+
+      countEl.textContent = shown === EPISODES.length
+        ? `총 ${shown}개 에피소드 표시 중`
+        : `${shown}개 / 전체 ${EPISODES.length}개 에피소드 표시 중`;
+      emptyEl.hidden = shown > 0;
+    }
+
+    // Accessible Copy Button with Invoker Commands + fallback (Modern Web Guidance)
+    const timers = new WeakMap();
+    let lastMessage = "";
+
+    function legacyCopy(text) {
+      const previousFocus = document.activeElement;
+      const field = Object.assign(document.createElement("textarea"), { value: text });
+      field.setAttribute("readonly", "");
+      field.style.cssText = "position:fixed;inset-block-start:0;opacity:0";
+      document.body.append(field);
+      field.select();
+      try {
+        return document.execCommand("copy");
+      } finally {
+        field.remove();
+        if (previousFocus && typeof previousFocus.focus === "function") {
+          previousFocus.focus({ preventScroll: true });
+        }
+      }
+    }
+
+    function reportCopy(button, ok) {
+      const tip = button.nextElementSibling;
+      clearTimeout(timers.get(button));
+      button.removeAttribute("data-copied");
+      button.removeAttribute("data-failed");
+
+      let message = ok ? "복사 완료!" : "복사 실패 — 길게 눌러 복사하세요";
+      if (message === lastMessage) message += "\u00A0";
+      lastMessage = message;
+
+      tip.textContent = "";
+      void button.offsetWidth;
+      button.setAttribute(ok ? "data-copied" : "data-failed", "");
+      requestAnimationFrame(() => { tip.textContent = message; });
+
+      timers.set(button, setTimeout(() => {
+        button.removeAttribute("data-copied");
+        button.removeAttribute("data-failed");
+        tip.textContent = "";
+      }, 2200));
+    }
+
+    async function copyTarget(button, target) {
+      const text = target.innerText.trim();
+      if (!text) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else if (!legacyCopy(text)) {
+          throw new Error("Copy failed");
+        }
+        reportCopy(button, true);
+      } catch {
+        try {
+          if (legacyCopy(text)) {
+            reportCopy(button, true);
+            return;
+          }
+        } catch {}
+        reportCopy(button, false);
+      }
+    }
+
+    if ("CommandEvent" in window) {
+      document.addEventListener("command", (event) => {
+        if (event.command === "--copy" && event.source && event.target) {
+          copyTarget(event.source, event.target);
+        }
+      }, true);
+    } else {
+      document.addEventListener("click", (event) => {
+        if (event.defaultPrevented) return;
+        const button = event.target.closest('button[command="--copy"]');
+        if (!button) return;
+        const target = document.getElementById(button.getAttribute("commandfor"));
+        if (target) copyTarget(button, target);
+      });
+    }
+
+    searchEl.addEventListener("input", applyFilter);
+
+    for (const btn of catBtns) {
+      btn.addEventListener("click", () => {
+        activeCat = btn.dataset.cat;
+        for (const b of catBtns) b.setAttribute("aria-pressed", String(b === btn));
+        applyFilter();
+      });
+    }
+
+    sortBtn.addEventListener("click", () => {
+      newestFirst = !newestFirst;
+      sortBtn.setAttribute("aria-pressed", String(newestFirst));
+      sortBtn.textContent = newestFirst ? "Ep.1부터 순서대로 보기" : "최신편 먼저 보기";
+      renderAll();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
