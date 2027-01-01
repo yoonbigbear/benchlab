@@ -975,10 +975,12 @@
         prompt: "아두이노 우노(Uno)에 I2C 0.96인치 OLED(SSD1306, 주소 0x3C)와 BME280 온습도 센서(주소 0x76)를 A4(SDA), A5(SCL)로 연결해 실시간 온도와 습도를 화면에 크게 출력하는 전체 아두이노 스케치(.ino) 코드를 작성해줘. 필요한 라이브러리 이름도 맨 위에 적어줘."
       },
       {
-        ep: 8, cat: "basic", live: false,
+        ep: 8, cat: "basic", live: true,
         title: "보행자 LED 신호등 (3색 LED + INPUT_PULLUP)",
         desc: "외부 풀업 저항 없이 INPUT_PULLUP으로 택트 버튼을 읽어 초록→노랑→빨강 보행자 신호등을 제어합니다.",
         simUrl: "https://yoonbigbear.github.io/benchlab/?ep=ep8-crosswalk",
+        ytUrl: "https://youtu.be/_lUshgZ6oog",
+        ytLabel: "Ep.8 1분 가이드 보기",
         parts: [KIT],
         note: "58종 입문 스타터 키트에 모든 부품이 포함되어 있습니다.",
         prompt: "아두이노 우노에 빨강 LED(D5), 노랑 LED(D6), 초록 LED(D7)와 4핀 택트 버튼(D8, INPUT_PULLUP)을 연결했어. setup() 끝에 delay(50)을 두고, 평소엔 초록불만 켜져 있다가 버튼을 누르면 디바운스(50ms) 후 초록 끄고 노랑 1.6초 → 빨강 2.4초 → 다시 초록으로 돌아오고, 버튼 뗄 때까지 중복 실행되지 않는 전체 코드를 짜줘."
